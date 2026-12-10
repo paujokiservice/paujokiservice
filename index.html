@@ -1,88 +1,935 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" class="scroll-smooth">
 <head>
-<meta charset="utf-8">
-<title>Paujoki Service – Joki Genshin Impact</title>
-<meta name="claude:search" content="Landing page toko joki Genshin Impact bernama Paujoki Service. Pengunjung melihat daftar harga quest Archon 7.2, rawat akun, primogem, build karakter, eksplorasi dan mancing, lalu menekan Pesan. Tampilan biru bersih seperti aplikasi price list, dengan pencarian. Mirip toko jasa joki game.">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
-<style>
-:root{--bg:#eaf0fa;--card:#fff;--ink:#14214a;--mute:#7b8497;--blue:#2b4fb8;--soft:#eaf1ff;--line:#e3e9f5;--hero1:#2b4fb8;--hero2:#5b7be0;
-box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1326;--card:#151d38;--ink:#e8edfb;--mute:#93a0bd;--blue:#8fa9ff;--soft:#1f2b52;--line:#26315a;--hero1:#1c3380;--hero2:#3552b8}}
-:root[data-theme="dark"]{--bg:#0d1326;--card:#151d38;--ink:#e8edfb;--mute:#93a0bd;--blue:#8fa9ff;--soft:#1f2b52;--line:#26315a;--hero1:#1c3380;--hero2:#3552b8}
-*{box-sizing:border-box}html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 70px);scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:'Plus Jakarta Sans',system-ui,sans-serif;line-height:1.5}
-header{position:sticky;top:0;z-index:20;background:var(--card);border-bottom:1px solid var(--line);padding:12px 16px;display:flex;align-items:center;gap:10px}
-.logo{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,var(--hero1),var(--hero2));display:grid;place-items:center;color:#fff;font-weight:800}
-header h1{font-size:19px;margin:0;flex:1}
-.wrap{max-width:720px;margin:0 auto;padding:16px}
-.hero{background:linear-gradient(135deg,var(--hero1),var(--hero2));color:#fff;border-radius:24px;padding:26px 22px}
-.hero h2{margin:0 0 8px;font-size:26px;line-height:1.2}.hero p{margin:0 0 16px;opacity:.92;font-size:14px}
-.btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--soft);color:var(--blue);font:700 14px inherit;font-family:inherit;padding:8px 16px;border-radius:999px;text-decoration:none;white-space:nowrap}
-.hero .btn{background:#fff;color:#2b4fb8;border:0;padding:11px 20px}
-.badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;font-size:12px}.badges span{background:rgba(255,255,255,.18);padding:4px 10px;border-radius:999px}
-.search{width:100%;margin:16px 0 4px;padding:13px 18px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:500 15px inherit;font-family:inherit}
-.panel{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:20px;margin-top:16px}
-.panel>h2{margin:0 0 6px;font-size:22px}
-.sec h3{color:var(--blue);text-transform:uppercase;font-size:15px;margin:20px 0 4px;letter-spacing:.2px}
-.sec p.d{color:var(--mute);font-size:13px;margin:0 0 10px}
-.list{border:1px solid var(--line);border-radius:20px;overflow:hidden}
-.row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 16px;border-top:1px solid var(--line)}
-.row:first-child{border-top:0}
-.row b{font-weight:500;font-size:15px}.row small{display:block;color:var(--mute);font-size:13px}
-.r{text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:6px}.price{color:var(--blue);font-weight:800}
-.tag{font-size:11px;background:var(--soft);color:var(--blue);padding:2px 8px;border-radius:999px;font-weight:700;margin-left:6px}
-.promo ul{margin:8px 0 14px;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:6px;font-size:13px}
-.promo li:before{content:"✓ ";color:var(--blue);font-weight:800}
-.slot{display:inline-block;background:var(--soft);color:var(--blue);font-weight:700;padding:4px 12px;border-radius:999px;font-size:13px}
-.steps{display:grid;gap:10px;margin:0;padding:0;list-style:none;counter-reset:s}
-.steps li{counter-increment:s;display:flex;gap:12px;font-size:14px}
-.steps li:before{content:counter(s);flex:none;width:26px;height:26px;border-radius:50%;background:var(--soft);color:var(--blue);font-weight:800;display:grid;place-items:center;font-size:13px}
-footer{text-align:center;color:var(--mute);font-size:13px;padding:24px 16px 32px}
-.empty{display:none;text-align:center;color:var(--mute);padding:24px}
-.wafab{position:fixed;right:16px;bottom:calc(env(safe-area-inset-bottom,0px) + 16px);z-index:30;background:#25d366;color:#fff;font-weight:800;font-size:14px;text-decoration:none;padding:13px 20px;border-radius:999px;box-shadow:0 6px 18px rgba(0,0,0,.25)}
-.btn.wa{background:#25d366;color:#fff;border:0}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Paujoki Service – Joki Genshin Impact</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+    html, body {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
+      margin: 0;
+      padding: 0;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #090b12;
+      color: #f1f5f9;
+      -webkit-text-size-adjust: 100%;
+    }
+    .section-container {
+      width: 100%;
+      max-width: 1040px;
+      margin-left: auto;
+      margin-right: auto;
+      padding-left: 16px;
+      padding-right: 16px;
+    }
+    .glass-card {
+      background: rgba(17, 22, 36, 0.88);
+      border: 1px solid rgba(139, 92, 246, 0.24);
+      box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.7);
+      min-width: 0;
+      max-width: 100%;
+    }
+    .glass-card:hover {
+      border-color: rgba(56, 189, 248, 0.45);
+    }
+    .glow-btn {
+      background: linear-gradient(135deg, #25d366 0%, #128c7e 100%);
+      box-shadow: 0 4px 20px rgba(37, 211, 102, 0.35);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .glow-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 25px rgba(37, 211, 102, 0.5);
+    }
+    .neon-badge {
+      background: rgba(139, 92, 246, 0.14);
+      border: 1px solid rgba(139, 92, 246, 0.35);
+      color: #c4b5fd;
+    }
+    .cyan-badge {
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.32);
+      color: #7dd3fc;
+    }
+    .tab-active {
+      background: linear-gradient(135deg, #7c3aed 0%, #2563eb 100%);
+      color: #ffffff;
+      border-color: transparent;
+      box-shadow: 0 4px 14px rgba(124, 58, 237, 0.35);
+    }
+    .item-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: rgba(11, 15, 25, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      min-width: 0;
+    }
+    .item-row:hover {
+      border-color: rgba(139, 92, 246, 0.38);
+      background: rgba(20, 27, 45, 0.9);
+    }
+  </style>
 </head>
-<body>
-<header><div class="logo">P</div><h1>Paujoki Service</h1><a class="btn" href="#harga">Harga</a></header>
-<div class="wrap">
-<section class="hero">
-<h2>Paujoki Service menyediakan jasa joki Genshin Impact &amp; Wuthering Waves</h2>
-<p>Menyediakan juga akun Genshin Impact / Wuthering Waves: akun starter, akun reroll, dan akun endgame. Joki dikerjakan manual, progres bisa dipantau lewat live TikTok.</p>
-<a class="btn" href="https://wa.me/6287865224611?text=Halo%20Paujoki%2C%20saya%20mau%20tanya%20joki%20Genshin" target="_blank" rel="noopener">Chat WhatsApp Sekarang</a>
-<div class="badges"><span>Update 7.2</span><span>Manual, bukan bot</span><span>Live TikTok</span></div>
-</section>
-<input class="search" id="q" type="search" placeholder="Cari layanan… (mis. Natlan, 3200)">
-<div class="panel" id="harga"><h2>Price List</h2><div id="out"></div><div class="empty" id="empty">Layanan tidak ditemukan.</div></div>
-<div class="panel"><h2>Cara Order</h2>
-<ol class="steps"><li>Pilih layanan yang kamu mau di price list.</li><li>Kirim detail akun &amp; layanan lewat WhatsApp.</li><li>Deal harga &amp; jadwal, pengerjaan dimulai.</li><li>Pantau progres di live TikTok, tunggu laporan selesai.</li></ol></div>
-</div>
-<footer>Joki dikerjakan manual · Progres sambil live TikTok<br><div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px"><a class="btn wa" href="https://wa.me/6287865224611" target="_blank" rel="noopener">WhatsApp 0878-6522-4611</a><a class="btn" href="https://www.tiktok.com/@paujoki" target="_blank" rel="noopener">TikTok @paujoki</a></div></footer>
-<a class="wafab" href="https://wa.me/6287865224611?text=Halo%20Paujoki%2C%20saya%20mau%20tanya%20joki%20Genshin" target="_blank" rel="noopener">💬 Chat WA</a>
-<script>
-const T="https://www.tiktok.com/@paujoki";
-const wa=t=>"https://wa.me/6287865224611?text="+encodeURIComponent(t);
-const D=[
-{t:"Quest Archon",d:"Harga quest Archon per region.",i:[["Quest Archon Mondstadt","25k"],["Quest Archon Liyue","35k"],["Quest Archon Inazuma","50k"],["Quest Archon Sumeru","125k"],["Quest Archon Fontaine","140k"],["Quest Archon Natlan","135k"],["Quest Archon Nod-Krai","180k"],["Quest Archon Snezhnaya","100k"]]},
-{t:"Joki Primogem / IF",i:[["1.600 Primogem","35k"],["3.200 Primogem","70k"],["4.800 Primogem","95k"],["6.400 Primogem","140k"],["8.000 Primogem","160k","Hemat 15k"],["16.000 Primogem","320k"]]},
-{t:"Build Char (Asia only)",d:"Paket Ascend 1 karakter. Akun prematur / bekas reroll bisa.",i:[["Lv up karakter 90 + senjata 90","55k"],["Lv up karakter 90 + senjata 90 + talent","80k"]]},
-{t:"Explore (All Server)",d:"Harga sudah termasuk quest persyaratan.",i:[["Mondstadt","100k"],["Liyue (inc. chasm atas)","150k"],["Inazuma (inc. Enak)","250k"],["Fontaine","350k"],["Natlan","350k"],["Nod-Krai","250k"],["Snezhnaya 7.0","200k"]]},
-{t:"Mancing Mania",d:"Semua senjata mancing harga sama.",i:[["R1 / GET","15k"],["R5","45k"]]}
-];
-const promo=`<div class="sec promo" data-k="promo rawat akun daily resin expedisi weekly"><h3>Promo Rawat Akun</h3><p class="d">Perawatan akun harian selama 30 hari.</p><div class="list"><div class="row" style="display:block"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><div><b>Rawat Akun / Bulan (30 hari)</b><small>Slot tersisa <span class="slot">3/5</span></small></div><div class="r"><span class="price">50k</span></div></div><ul><li>Daily</li><li>Resin</li><li>Expedisi</li><li>Weekly Boss x3</li><li>Claim BP</li><li>Claim Coin Pot</li><li>Daily Report</li></ul></div></div></div>`;
-const o=document.getElementById("out");
-o.innerHTML=promo+D.map(sec).join("");
-function sec(s){return `<div class="sec"><h3>${s.t}</h3>${s.d?`<p class="d">${s.d}</p>`:""}<div class="list">${s.i.map(x=>`<div class="row"><div><b>${x[0]}</b>${x[2]?`<span class="tag">${x[2]}</span>`:""}<small>${s.t}</small></div><div class="r"><span class="price">Rp${x[1].replace("k",".000")}</span></div></div>`).join("")}</div></div>`}
-document.getElementById("q").addEventListener("input",e=>{
-const v=e.target.value.toLowerCase().trim();let any=false;
-o.querySelectorAll(".sec").forEach(s=>{let show=false;
-const rows=s.querySelectorAll(".row");
-if(s.dataset.k){show=!v||s.dataset.k.includes(v)||s.textContent.toLowerCase().includes(v)}
-else{const hs=s.querySelector("h3").textContent.toLowerCase().includes(v);rows.forEach(r=>{const m=!v||hs||r.textContent.toLowerCase().includes(v);r.style.display=m?"":"none";if(m)show=true})}
-s.style.display=show?"":"none";if(show)any=true});
-document.getElementById("empty").style.display=any?"none":"block"});
-</script>
+<body class="antialiased selection:bg-purple-600 selection:text-white">
+
+  <!-- Navbar -->
+  <header class="sticky top-0 z-40 border-b border-white/10 bg-[#090b12]/90 backdrop-blur-md">
+    <div class="section-container flex h-16 items-center justify-between gap-2">
+      <a href="#" class="flex items-center gap-2.5 min-w-0">
+        <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-purple-600 to-blue-500 text-base font-extrabold text-white shadow-lg shadow-purple-600/30">
+          P
+        </span>
+        <span class="truncate text-base sm:text-lg font-extrabold tracking-tight text-white">Paujoki Service</span>
+      </a>
+
+      <nav class="flex items-center gap-3 sm:gap-5 text-sm font-medium text-slate-300 shrink-0">
+        <a href="#harga" class="hover:text-white transition">Harga</a>
+        <a href="#cara-order" class="hidden sm:inline hover:text-white transition">Cara Order</a>
+        <a
+          href="https://wa.me/6287865224611?text=Halo%20Mimin%20Paujoki%20Service%2C%20saya%20mau%20tanya%20%2F%20order%20joki."
+          target="_blank"
+          rel="noopener"
+          class="rounded-lg bg-emerald-500/15 border border-emerald-500/40 px-3 py-1.5 text-xs font-semibold text-emerald-300 hover:bg-emerald-500/25 transition"
+        >
+          Chat Mimin
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="relative overflow-hidden border-b border-white/10 pt-10 pb-12 sm:pt-14 sm:pb-16">
+    <div class="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 h-72 w-72 sm:w-[480px] rounded-full bg-purple-600/20 blur-[110px]"></div>
+
+    <div class="section-container relative">
+      <div class="max-w-2xl">
+        <div class="mb-4 inline-flex items-center gap-2 rounded-full neon-badge px-3.5 py-1 text-xs font-semibold">
+          <span class="h-2 w-2 rounded-full bg-purple-400 animate-pulse"></span>
+          Paujoki Service • Genshin Impact &amp; Wuthering Waves
+        </div>
+
+        <h1 class="text-2xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white leading-tight">
+          Paujoki Service
+        </h1>
+
+        <h2 class="mt-3 text-base sm:text-xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-purple-300 via-sky-300 to-purple-300">
+          Paujoki Service menyediakan jasa joki Genshin Impact &amp; Wuthering Waves
+        </h2>
+
+        <p class="mt-3 text-sm sm:text-base text-slate-300 leading-relaxed">
+          Menyediakan juga akun Genshin Impact / Wuthering Waves: <span class="text-white font-medium">akun starter, akun reroll, dan akun endgame</span>. Joki dikerjakan manual, progres bisa dipantau lewat <span class="text-sky-300 font-semibold">live TikTok @paujoki</span>.
+        </p>
+
+        <!-- Primary CTA -->
+        <div class="mt-6 flex flex-wrap items-center gap-3">
+          <a
+            href="https://wa.me/6287865224611?text=Halo%20Mimin%20Paujoki%20Service%2C%20saya%20mau%20order%20joki%20Genshin%20Impact."
+            target="_blank"
+            rel="noopener"
+            class="glow-btn inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-bold text-white"
+          >
+            <span>💬 Chat Mimin</span>
+          </a>
+          <a
+            href="#harga"
+            class="inline-flex items-center justify-center rounded-xl border border-white/15 bg-white/5 px-5 py-3 text-sm font-semibold text-slate-200 hover:bg-white/10 transition"
+          >
+            Lihat Price List
+          </a>
+        </div>
+
+        <!-- Feature Badges -->
+        <div class="mt-6 flex flex-wrap gap-2">
+          <span class="inline-flex items-center gap-1.5 rounded-lg cyan-badge px-3 py-1.5 text-xs font-semibold">
+            🛡️ 100% Aman &amp; Trusted
+          </span>
+          <a
+            href="https://www.tiktok.com/@paujoki"
+            target="_blank"
+            rel="noopener"
+            class="inline-flex items-center gap-1.5 rounded-lg neon-badge px-3 py-1.5 text-xs font-semibold hover:brightness-110 transition"
+          >
+            🎥 Live TikTok @paujoki
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Price List Section -->
+  <section id="harga" class="py-10 sm:py-14">
+    <div class="section-container">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-6">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-purple-400">Genshin Impact</span>
+          <h2 class="mt-1 text-2xl sm:text-3xl font-extrabold text-white">Price List</h2>
+          <p class="mt-1 text-xs sm:text-sm text-slate-400">Klik <span class="text-sky-300 font-semibold">+ Tambah</span> pada paket untuk hitung total &amp; kirim order ke WhatsApp.</p>
+        </div>
+      </div>
+
+      <!-- Category Filter Tabs -->
+      <div class="flex flex-wrap gap-2 mb-7">
+        <button onclick="filterCategory('all', this)" class="filter-tab tab-active rounded-xl border border-white/10 px-3.5 py-2 text-xs font-semibold transition">
+          Semua
+        </button>
+        <button onclick="filterCategory('rawat', this)" class="filter-tab rounded-xl border border-white/10 bg-white/5 px-3.5 py-2 text-xs font-semibold text-slate-300 hover:bg-white/10 transition">
+          Rawat Akun
+        </button>
+        <button onclick="filterCategory('archon', this)" class="filter-tab rounded-xl border border-white/10 bg-white/5 px-3.5 py-2 text-xs font-semibold text-slate-300 hover:bg-white/10 transition">
+          Quest Archon
+        </button>
+        <button onclick="filterCategory('primogem', this)" class="filter-tab rounded-xl border border-white/10 bg-white/5 px-3.5 py-2 text-xs font-semibold text-slate-300 hover:bg-white/10 transition">
+          Primogem / IF
+        </button>
+        <button onclick="filterCategory('build', this)" class="filter-tab rounded-xl border border-white/10 bg-white/5 px-3.5 py-2 text-xs font-semibold text-slate-300 hover:bg-white/10 transition">
+          Build Char
+        </button>
+        <button onclick="filterCategory('explore', this)" class="filter-tab rounded-xl border border-white/10 bg-white/5 px-3.5 py-2 text-xs font-semibold text-slate-300 hover:bg-white/10 transition">
+          Explore Map
+        </button>
+        <button onclick="filterCategory('mancing', this)" class="filter-tab rounded-xl border border-white/10 bg-white/5 px-3.5 py-2 text-xs font-semibold text-slate-300 hover:bg-white/10 transition">
+          Mancing Mania
+        </button>
+      </div>
+
+      <!-- Cards Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+
+        <!-- 1. Promo Rawat Akun (Paling Atas) -->
+        <div data-category="rawat" class="price-card glass-card rounded-2xl p-5 flex flex-col justify-between border-purple-500/40">
+          <div>
+            <div class="flex items-start justify-between gap-2 mb-3">
+              <div>
+                <span class="inline-block rounded-md bg-amber-500/15 border border-amber-400/30 px-2.5 py-0.5 text-[11px] font-bold text-amber-300">
+                  PROMO BULANAN
+                </span>
+                <h3 class="mt-1.5 text-lg font-extrabold text-white">Promo Rawat Akun</h3>
+                <p class="text-xs text-slate-400">Durasi 30 Hari penuh</p>
+              </div>
+              <div class="text-right shrink-0">
+                <div class="text-lg font-extrabold text-emerald-400">50k</div>
+                <div class="text-[11px] text-slate-400">/ Bulan</div>
+              </div>
+            </div>
+
+            <!-- Slot Bar -->
+            <div class="mb-4 rounded-xl bg-black/40 border border-white/10 p-3">
+              <div class="flex items-center justify-between text-xs font-semibold mb-1.5">
+                <span class="text-slate-300">Ketersediaan Slot</span>
+                <span class="text-purple-300 font-bold">Slot : 3/5</span>
+              </div>
+              <div class="h-2 w-full rounded-full bg-slate-800 overflow-hidden">
+                <div class="h-full w-3/5 rounded-full bg-gradient-to-r from-purple-500 to-sky-400"></div>
+              </div>
+            </div>
+
+            <p class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">Fasilitas Lengkap:</p>
+            <div class="grid grid-cols-2 gap-2 text-xs text-slate-200 mb-4">
+              <div class="flex items-center gap-1.5 rounded-lg bg-white/5 px-2.5 py-1.5">✅ DAILY</div>
+              <div class="flex items-center gap-1.5 rounded-lg bg-white/5 px-2.5 py-1.5">✅ RESIN</div>
+              <div class="flex items-center gap-1.5 rounded-lg bg-white/5 px-2.5 py-1.5">✅ EXPEDISI</div>
+              <div class="flex items-center gap-1.5 rounded-lg bg-white/5 px-2.5 py-1.5">✅ WEEKLY BOSS X3</div>
+              <div class="flex items-center gap-1.5 rounded-lg bg-white/5 px-2.5 py-1.5">✅ CLAIM BP</div>
+              <div class="flex items-center gap-1.5 rounded-lg bg-white/5 px-2.5 py-1.5">✅ CLAIM COIN POT</div>
+              <div class="col-span-2 flex items-center gap-1.5 rounded-lg bg-sky-500/10 border border-sky-500/20 px-2.5 py-1.5 text-sky-200 font-medium">
+                📸 DAILY REPORT SETIAP HARI
+              </div>
+            </div>
+          </div>
+
+          <button
+            onclick="addToOrder('Promo Rawat Akun (30 Hari)', 50000)"
+            class="w-full rounded-xl bg-gradient-to-r from-purple-600 to-blue-600 py-2.5 text-xs font-bold text-white hover:opacity-95 transition"
+          >
+            + Tambah Paket Rawat Akun (Rp 50.000)
+          </button>
+        </div>
+
+        <!-- 2. Quest Archon & Story/Hangout (Tepat di Bawah Rawat Akun) -->
+        <div data-category="archon" class="price-card glass-card rounded-2xl p-5 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <div>
+                <span class="inline-block rounded-md bg-sky-500/15 border border-sky-400/30 px-2.5 py-0.5 text-[11px] font-bold text-sky-300">
+                  MAIN STORY
+                </span>
+                <h3 class="mt-1.5 text-lg font-extrabold text-white">Quest Archon</h3>
+                <p class="text-xs text-slate-400">Harga per Region / Chapter</p>
+              </div>
+            </div>
+
+            <div class="space-y-2.5">
+              <div class="item-row">
+                <div class="min-w-0">
+                  <div class="text-sm font-semibold text-white">Mondstadt</div>
+                  <div class="text-[11px] text-slate-400">Prologue • Act 1–3</div>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                  <span class="text-sm font-bold text-sky-300">25k</span>
+                  <button onclick="addToOrder('Quest Archon - Mondstadt (Prologue Act 1-3)', 25000)" class="rounded-lg bg-purple-600/30 border border-purple-500/40 px-2.5 py-1 text-xs font-semibold text-purple-200 hover:bg-purple-600 hover:text-white transition">+ Tambah</button>
+                </div>
+              </div>
+
+              <div class="item-row">
+                <div class="min-w-0">
+                  <div class="text-sm font-semibold text-white">Liyue</div>
+                  <div class="text-[11px] text-slate-400">Chapter I • Act 1–5</div>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                  <span class="text-sm font-bold text-sky-300">50k</span>
+                  <button onclick="addToOrder('Quest Archon - Liyue (Chapter I Act 1-5)', 50000)" class="rounded-lg bg-purple-600/30 border border-purple-500/40 px-2.5 py-1 text-xs font-semibold text-purple-200 hover:bg-purple-600 hover:text-white transition">+ Tambah</button>
+                </div>
+              </div>
+
+              <div class="item-row">
+                <div class="min-w-0">
+                  <div class="text-sm font-semibold text-white">Inazuma</div>
+                  <div class="text-[11px] text-slate-400">Chapter II • Act 1–4</div>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                  <span class="text-sm font-bold text-sky-300">50k</span>
+                  <button onclick="addToOrder('Quest Archon - Inazuma (Chapter II Act 1-4)', 50000)" class="rounded-lg bg-purple-600/30 border border-purple-500/40 px-2.5 py-1 text-xs font-semibold text-purple-200 hover:bg-purple-600 hover:text-white transition">+ Tambah</button>
+                </div>
+              </div>
+
+              <div class="item-row">
+                <div class="min-w-0">
+                  <div class="text-sm font-semibold text-white">Sumeru</div>
+                  <div class="text-[11px] text-slate-400">Chapter III • Act 1–6</div>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                  <span class="text-sm font-bold text-sky-300">125k</span>
+                  <button onclick="addToOrder('Quest Archon - Sumeru (Chapter III Act 1-6)', 125000)" class="rounded-lg bg-purple-600/30 border border-purple-500/40 px-2.5 py-1 text-xs font-semibold text-purple-200 hover:bg-purple-600 hover:text-white transition">+ Tambah</button>
+                </div>
+              </div>
+
+              <div class="item-row">
+                <div class="min-w-0">
+                  <div class="text-sm font-semibold text-white">Fontaine</div>
+                  <div class="text-[11px] text-slate-400">Chapter IV • Act 1–6</div>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                  <span class="text-sm font-bold text-sky-300">140k</span>
+                  <button onclick="addToOrder('Quest Archon - Fontaine (Chapter IV Act 1-6)', 140000)" class="rounded-lg bg-purple-600/30 border border-purple-500/40 px-2.5 py-1 text-xs font-semibold text-purple-200 hover:bg-purple-600 hover:text-white transition">+ Tambah</button>
+                </div>
+              </div>
+
+              <div class="item-row">
+                <div class="min-w-0">
+                  <div class="text-sm font-semibold text-white">Natlan</div>
+                  <div class="text-[11px] text-slate-400">Chapter V • Act 1–6</div>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                  <span class="text-sm font-bold text-sky-300">135k</span>
+                  <button onclick="addToOrder('Quest Archon - Natlan (Chapter V Act 1-6)', 135000)" class="rounded-lg bg-purple-600/30 border border-purple-500/40 px-2.5 py-1 text-xs font-semibold text-purple-200 hover:bg-purple-600 hover:text-white transition">+ Tambah</button>
+                </div>
+              </div>
+
+              <div class="item-row">
+                <div class="min-w-0">
+                  <div class="text-sm font-semibold text-white">Nodkrai</div>
+                  <div class="text-[11px] text-slate-400">Song of the Welkin Moon • Act 1–10</div>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                  <span class="text-sm font-bold text-sky-300">180k</span>
+                  <button onclick="addToOrder('Quest Archon - Nodkrai (Act 1-10)', 180000)" class="rounded-lg bg-purple-600/30 border border-purple-500/40 px-2.5 py-1 text-xs font-semibold text-purple-200 hover:bg-purple-600 hover:text-white transition">+ Tambah</button>
+                </div>
+              </div>
+
+              <div class="item-row">
+                <div class="min-w-0">
+                  <div class="text-sm font-semibold text-white">Sneznaya</div>
+                  <div class="text-[11px] text-slate-400">Chapter VI • Act 1–6</div>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                  <span class="text-sm font-bold text-sky-300">100k</span>
+                  <button onclick="addToOrder('Quest Archon - Sneznaya (Chapter VI Act 1-6)', 100000)" class="rounded-lg bg-purple-600/30 border border-purple-500/40 px-2.5 py-1 text-xs font-semibold text-purple-200 hover:bg-purple-600 hover:text-white transition">+ Tambah</button>
+                </div>
+              </div>
+
+              <div class="item-row border-purple-500/25 bg-purple-950/20">
+                <div class="min-w-0">
+                  <div class="text-sm font-semibold text-purple-200">Chapter Interlude</div>
+                  <div class="text-[11px] text-slate-400">Harga per Interlude (semua chapter)</div>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                  <span class="text-sm font-bold text-purple-300">15k <span class="text-[10px] font-normal text-slate-400">/interlude</span></span>
+                  <button onclick="addToOrder('Quest Archon - Chapter Interlude (per Interlude)', 15000)" class="rounded-lg bg-purple-600/30 border border-purple-500/40 px-2.5 py-1 text-xs font-semibold text-purple-200 hover:bg-purple-600 hover:text-white transition">+ Tambah</button>
+                </div>
+              </div>
+
+              <!-- Sub-bagian Story & Hangout Quest -->
+              <div class="pt-2 border-t border-white/10">
+                <div class="text-xs font-bold uppercase tracking-wider text-sky-300 mb-2">Story &amp; Hangout Quest</div>
+                <div class="space-y-2">
+                  <div class="item-row">
+                    <div class="min-w-0">
+                      <div class="text-sm font-semibold text-white">Quest Karakter B5</div>
+                      <div class="text-[11px] text-slate-400">Story Quest Bintang 5 (per karakter)</div>
+                    </div>
+                    <div class="flex items-center gap-2 shrink-0">
+                      <span class="text-sm font-bold text-sky-300">10k <span class="text-[10px] font-normal text-slate-400">/char</span></span>
+                      <button onclick="addToOrder('Quest Karakter B5 (per Karakter)', 10000)" class="rounded-lg bg-purple-600/30 border border-purple-500/40 px-2.5 py-1 text-xs font-semibold text-purple-200 hover:bg-purple-600 hover:text-white transition">+ Tambah</button>
+                    </div>
+                  </div>
+
+                  <div class="item-row">
+                    <div class="min-w-0">
+                      <div class="text-sm font-semibold text-white">Quest Hangout B4</div>
+                      <div class="text-[11px] text-slate-400">Hangout Event Bintang 4 (per karakter)</div>
+                    </div>
+                    <div class="flex items-center gap-2 shrink-0">
+                      <span class="text-sm font-bold text-sky-300">15k <span class="text-[10px] font-normal text-slate-400">/char</span></span>
+                      <button onclick="addToOrder('Quest Hangout B4 (per Karakter)', 15000)" class="rounded-lg bg-purple-600/30 border border-purple-500/40 px-2.5 py-1 text-xs font-semibold text-purple-200 hover:bg-purple-600 hover:text-white transition">+ Tambah</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. Joki Primogem / IF -->
+        <div data-category="primogem" class="price-card glass-card rounded-2xl p-5 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <div>
+                <span class="inline-block rounded-md bg-purple-500/15 border border-purple-400/30 px-2.5 py-0.5 text-[11px] font-bold text-purple-300">
+                  FARMING GACHA
+                </span>
+                <h3 class="mt-1.5 text-lg font-extrabold text-white">Joki Primogem / IF</h3>
+                <p class="text-xs text-slate-400">100% manual dari eksplorasi &amp; quest</p>
+              </div>
+            </div>
+
+            <div class="space-y-2.5">
+              <div class="item-row">
+                <div class="text-sm font-semibold text-white min-w-0">1.600 Primogem</div>
+                <div class="flex items-center gap-2 shrink-0">
+                  <span class="text-sm font-bold text-sky-300">35k</span>
+                  <button onclick="addToOrder('Joki 1.600 Primogem', 35000)" class="rounded-lg bg-purple-600/30 border border-purple-500/40 px-2.5 py-1 text-xs font-semibold text-purple-200 hover:bg-purple-600 hover:text-white transition">+ Tambah</button>
+                </div>
+              </div>
+
+              <div class="item-row">
+                <div class="text-sm font-semibold text-white min-w-0">3.200 Primogem</div>
+                <div class="flex items-center gap-2 shrink-0">
+                  <span class="text-sm font-bold text-sky-300">70k</span>
+                  <button onclick="addToOrder('Joki 3.200 Primogem', 70000)" class="rounded-lg bg-purple-600/30 border border-purple-500/40 px-2.5 py-1 text-xs font-semibold text-purple-200 hover:bg-purple-600 hover:text-white transition">+ Tambah</button>
+                </div>
+              </div>
+
+              <div class="item-row">
+                <div class="text-sm font-semibold text-white min-w-0">4.800 Primogem</div>
+                <div class="flex items-center gap-2 shrink-0">
+                  <span class="text-sm font-bold text-sky-300">95k</span>
+                  <button onclick="addToOrder('Joki 4.800 Primogem', 95000)" class="rounded-lg bg-purple-600/30 border border-purple-500/40 px-2.5 py-1 text-xs font-semibold text-purple-200 hover:bg-purple-600 hover:text-white transition">+ Tambah</button>
+                </div>
+              </div>
+
+              <div class="item-row">
+                <div class="text-sm font-semibold text-white min-w-0">6.400 Primogem</div>
+                <div class="flex items-center gap-2 shrink-0">
+                  <span class="text-sm font-bold text-sky-300">140k</span>
+                  <button onclick="addToOrder('Joki 6.400 Primogem', 140000)" class="rounded-lg bg-purple-600/30 border border-purple-500/40 px-2.5 py-1 text-xs font-semibold text-purple-200 hover:bg-purple-600 hover:text-white transition">+ Tambah</button>
+                </div>
+              </div>
+
+              <div class="item-row border-emerald-500/30 bg-emerald-950/20">
+                <div class="min-w-0">
+                  <div class="text-sm font-semibold text-white">8.000 Primogem</div>
+                  <span class="inline-block mt-0.5 rounded bg-emerald-500/20 px-1.5 py-0.5 text-[10px] font-bold text-emerald-300">HEMAT 15K</span>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                  <span class="text-sm font-bold text-emerald-300">160k</span>
+                  <button onclick="addToOrder('Joki 8.000 Primogem (Hemat 15k)', 160000)" class="rounded-lg bg-emerald-600/40 border border-emerald-500/50 px-2.5 py-1 text-xs font-semibold text-emerald-100 hover:bg-emerald-600 hover:text-white transition">+ Tambah</button>
+                </div>
+              </div>
+
+              <div class="item-row">
+                <div class="text-sm font-semibold text-white min-w-0">16.000 Primogem</div>
+                <div class="flex items-center gap-2 shrink-0">
+                  <span class="text-sm font-bold text-sky-300">320k</span>
+                  <button onclick="addToOrder('Joki 16.000 Primogem', 320000)" class="rounded-lg bg-purple-600/30 border border-purple-500/40 px-2.5 py-1 text-xs font-semibold text-purple-200 hover:bg-purple-600 hover:text-white transition">+ Tambah</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. Build Char & Character Talent -->
+        <div data-category="build" class="price-card glass-card rounded-2xl p-5 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <div>
+                <span class="inline-block rounded-md bg-blue-500/15 border border-blue-400/30 px-2.5 py-0.5 text-[11px] font-bold text-blue-300">
+                  ASIA ONLY
+                </span>
+                <h3 class="mt-1.5 text-lg font-extrabold text-white">Build Char (Asia Only)</h3>
+                <p class="text-xs text-slate-400">Level Up Karakter, Senjata &amp; Talent</p>
+              </div>
+            </div>
+
+            <!-- Sub-bagian 1: Level Up Karakter & Senjata -->
+            <div class="space-y-2.5 mb-4">
+              <div class="item-row">
+                <div class="min-w-0">
+                  <div class="text-sm font-semibold text-white">Lv up karakter 90 + senjata 90</div>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                  <span class="text-sm font-bold text-sky-300">55k</span>
+                  <button onclick="addToOrder('Build Char - Lv Up Karakter 90 + Senjata 90 (Asia)', 55000)" class="rounded-lg bg-purple-600/30 border border-purple-500/40 px-2.5 py-1 text-xs font-semibold text-purple-200 hover:bg-purple-600 hover:text-white transition">+ Tambah</button>
+                </div>
+              </div>
+
+              <div class="item-row">
+                <div class="min-w-0">
+                  <div class="text-sm font-semibold text-white">Lv up karakter 90 + senjata 90 + talent</div>
+                  <div class="text-[11px] text-sky-300 font-medium">3 Talent Level 6</div>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                  <span class="text-sm font-bold text-sky-300">80k</span>
+                  <button onclick="addToOrder('Build Char - Lv Up Karakter 90 + Senjata 90 + Talent (3 Talent Level 6) (Asia)', 80000)" class="rounded-lg bg-purple-600/30 border border-purple-500/40 px-2.5 py-1 text-xs font-semibold text-purple-200 hover:bg-purple-600 hover:text-white transition">+ Tambah</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Sub-bagian 2: Character Talent -->
+            <div class="mb-4">
+              <div class="text-xs font-bold uppercase tracking-wider text-purple-300 mb-2">Character Talent</div>
+              <div class="space-y-2">
+                <div class="item-row">
+                  <div class="min-w-0">
+                    <div class="text-sm font-semibold text-white">PER 1 CROWN</div>
+                    <div class="text-[11px] text-slate-400">1 Talent mencapai Level 10</div>
+                  </div>
+                  <div class="flex items-center gap-2 shrink-0">
+                    <span class="text-sm font-bold text-sky-300">30k</span>
+                    <button onclick="addToOrder('Character Talent - Per 1 Crown (1 Talent Level 10) (Asia)', 30000)" class="rounded-lg bg-purple-600/30 border border-purple-500/40 px-2.5 py-1 text-xs font-semibold text-purple-200 hover:bg-purple-600 hover:text-white transition">+ Tambah</button>
+                  </div>
+                </div>
+
+                <div class="item-row">
+                  <div class="min-w-0">
+                    <div class="text-sm font-semibold text-white">TRIPLE CROWN</div>
+                    <div class="text-[11px] text-slate-400">3 Talent mencapai Level 10</div>
+                  </div>
+                  <div class="flex items-center gap-2 shrink-0">
+                    <span class="text-sm font-bold text-sky-300">80k</span>
+                    <button onclick="addToOrder('Character Talent - Triple Crown (3 Talent Level 10) (Asia)', 80000)" class="rounded-lg bg-purple-600/30 border border-purple-500/40 px-2.5 py-1 text-xs font-semibold text-purple-200 hover:bg-purple-600 hover:text-white transition">+ Tambah</button>
+                  </div>
+                </div>
+
+                <div class="item-row">
+                  <div class="min-w-0">
+                    <div class="text-sm font-semibold text-white">666 TALENT</div>
+                    <div class="text-[11px] text-slate-400">3 Talent mencapai Level 6</div>
+                  </div>
+                  <div class="flex items-center gap-2 shrink-0">
+                    <span class="text-sm font-bold text-sky-300">30k</span>
+                    <button onclick="addToOrder('Character Talent - 666 Talent (3 Talent Level 6) (Asia)', 30000)" class="rounded-lg bg-purple-600/30 border border-purple-500/40 px-2.5 py-1 text-xs font-semibold text-purple-200 hover:bg-purple-600 hover:text-white transition">+ Tambah</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="rounded-xl bg-sky-500/10 border border-sky-500/25 px-3 py-2 text-xs font-medium text-sky-200">
+            ✨ Akun Prematur / bekas reroll bisa dikerjakan!
+          </div>
+        </div>
+
+        <!-- 5. Explore (All Server) - Terpisah -->
+        <div data-category="explore" class="price-card glass-card rounded-2xl p-5 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <div>
+                <span class="inline-block rounded-md bg-teal-500/15 border border-teal-400/30 px-2.5 py-0.5 text-[11px] font-bold text-teal-300">
+                  ALL SERVER
+                </span>
+                <h3 class="mt-1.5 text-lg font-extrabold text-white">Explore (All Server)</h3>
+                <p class="text-xs text-slate-400">Harga sudah termasuk quest persyaratan</p>
+              </div>
+            </div>
+
+            <div class="space-y-2.5 mb-3">
+              <div class="item-row">
+                <div class="text-sm font-semibold text-white min-w-0">Mondstadt</div>
+                <div class="flex items-center gap-2 shrink-0">
+                  <span class="text-sm font-bold text-sky-300">100k</span>
+                  <button onclick="addToOrder('Explore Map - Mondstadt', 100000)" class="rounded-lg bg-purple-600/30 border border-purple-500/40 px-2.5 py-1 text-xs font-semibold text-purple-200 hover:bg-purple-600 hover:text-white transition">+ Tambah</button>
+                </div>
+              </div>
+
+              <div class="item-row">
+                <div class="text-sm font-semibold text-white min-w-0">Liyue (inc chasm atas)</div>
+                <div class="flex items-center gap-2 shrink-0">
+                  <span class="text-sm font-bold text-sky-300">150k</span>
+                  <button onclick="addToOrder('Explore Map - Liyue (inc chasm atas)', 150000)" class="rounded-lg bg-purple-600/30 border border-purple-500/40 px-2.5 py-1 text-xs font-semibold text-purple-200 hover:bg-purple-600 hover:text-white transition">+ Tambah</button>
+                </div>
+              </div>
+
+              <div class="item-row">
+                <div class="text-sm font-semibold text-white min-w-0">Chenyu Vale</div>
+                <div class="flex items-center gap-2 shrink-0">
+                  <span class="text-sm font-bold text-sky-300">80k</span>
+                  <button onclick="addToOrder('Explore Map - Chenyu Vale', 80000)" class="rounded-lg bg-purple-600/30 border border-purple-500/40 px-2.5 py-1 text-xs font-semibold text-purple-200 hover:bg-purple-600 hover:text-white transition">+ Tambah</button>
+                </div>
+              </div>
+
+              <div class="item-row">
+                <div class="text-sm font-semibold text-white min-w-0">Chasm Underground</div>
+                <div class="flex items-center gap-2 shrink-0">
+                  <span class="text-sm font-bold text-sky-300">80k</span>
+                  <button onclick="addToOrder('Explore Map - Chasm Underground', 80000)" class="rounded-lg bg-purple-600/30 border border-purple-500/40 px-2.5 py-1 text-xs font-semibold text-purple-200 hover:bg-purple-600 hover:text-white transition">+ Tambah</button>
+                </div>
+              </div>
+
+              <div class="item-row">
+                <div class="text-sm font-semibold text-white min-w-0">Inazuma (inc Enkanomiya)</div>
+                <div class="flex items-center gap-2 shrink-0">
+                  <span class="text-sm font-bold text-sky-300">250k</span>
+                  <button onclick="addToOrder('Explore Map - Inazuma (inc Enkanomiya)', 250000)" class="rounded-lg bg-purple-600/30 border border-purple-500/40 px-2.5 py-1 text-xs font-semibold text-purple-200 hover:bg-purple-600 hover:text-white transition">+ Tambah</button>
+                </div>
+              </div>
+
+              <div class="item-row">
+                <div class="text-sm font-semibold text-white min-w-0">Fontaine (inc Sea of Bygone)</div>
+                <div class="flex items-center gap-2 shrink-0">
+                  <span class="text-sm font-bold text-sky-300">350k</span>
+                  <button onclick="addToOrder('Explore Map - Fontaine (inc Sea of Bygone)', 350000)" class="rounded-lg bg-purple-600/30 border border-purple-500/40 px-2.5 py-1 text-xs font-semibold text-purple-200 hover:bg-purple-600 hover:text-white transition">+ Tambah</button>
+                </div>
+              </div>
+
+              <div class="item-row">
+                <div class="text-sm font-semibold text-white min-w-0">Natlan</div>
+                <div class="flex items-center gap-2 shrink-0">
+                  <span class="text-sm font-bold text-sky-300">350k</span>
+                  <button onclick="addToOrder('Explore Map - Natlan', 350000)" class="rounded-lg bg-purple-600/30 border border-purple-500/40 px-2.5 py-1 text-xs font-semibold text-purple-200 hover:bg-purple-600 hover:text-white transition">+ Tambah</button>
+                </div>
+              </div>
+
+              <div class="item-row">
+                <div class="text-sm font-semibold text-white min-w-0">Nod-krai (inc Frost Moon)</div>
+                <div class="flex items-center gap-2 shrink-0">
+                  <span class="text-sm font-bold text-sky-300">300k</span>
+                  <button onclick="addToOrder('Explore Map - Nod-krai (inc Frost Moon)', 300000)" class="rounded-lg bg-purple-600/30 border border-purple-500/40 px-2.5 py-1 text-xs font-semibold text-purple-200 hover:bg-purple-600 hover:text-white transition">+ Tambah</button>
+                </div>
+              </div>
+
+              <div class="item-row">
+                <div class="text-sm font-semibold text-white min-w-0">Sneznaya 7.0</div>
+                <div class="flex items-center gap-2 shrink-0">
+                  <span class="text-sm font-bold text-sky-300">200k</span>
+                  <button onclick="addToOrder('Explore Map - Sneznaya 7.0', 200000)" class="rounded-lg bg-purple-600/30 border border-purple-500/40 px-2.5 py-1 text-xs font-semibold text-purple-200 hover:bg-purple-600 hover:text-white transition">+ Tambah</button>
+                </div>
+              </div>
+
+              <div class="item-row">
+                <div class="text-sm font-semibold text-white min-w-0">Sneznaya 7.2</div>
+                <div class="flex items-center gap-2 shrink-0">
+                  <span class="text-sm font-bold text-sky-300">120k</span>
+                  <button onclick="addToOrder('Explore Map - Sneznaya 7.2', 120000)" class="rounded-lg bg-purple-600/30 border border-purple-500/40 px-2.5 py-1 text-xs font-semibold text-purple-200 hover:bg-purple-600 hover:text-white transition">+ Tambah</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="rounded-xl bg-teal-500/10 border border-teal-500/25 px-3 py-2 text-xs font-medium text-teal-200">
+            🗺️ Harga sudah termasuk quest persyaratan region.
+          </div>
+        </div>
+
+        <!-- 6. Mancing Mania - Terpisah -->
+        <div data-category="mancing" class="price-card glass-card rounded-2xl p-5 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <div>
+                <span class="inline-block rounded-md bg-indigo-500/15 border border-indigo-400/30 px-2.5 py-0.5 text-[11px] font-bold text-indigo-300">
+                  SENJATA MANCING
+                </span>
+                <h3 class="mt-1.5 text-lg font-extrabold text-white">Mancing Mania</h3>
+                <p class="text-xs text-slate-400">Semua Senjata Mancing Harga Sama (The Catch, Fleuve Cendre, End of the Line, dll)</p>
+              </div>
+            </div>
+
+            <div class="space-y-2.5">
+              <div class="item-row">
+                <div class="min-w-0">
+                  <div class="text-sm font-semibold text-white">R1 / GET Senjata</div>
+                  <div class="text-[11px] text-slate-400">Dapatkan senjata mancing pilihan</div>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                  <span class="text-sm font-bold text-sky-300">15k</span>
+                  <button onclick="addToOrder('Mancing Mania - R1 / Get Senjata', 15000)" class="rounded-lg bg-purple-600/30 border border-purple-500/40 px-2.5 py-1 text-xs font-semibold text-purple-200 hover:bg-purple-600 hover:text-white transition">+ Tambah</button>
+                </div>
+              </div>
+
+              <div class="item-row">
+                <div class="min-w-0">
+                  <div class="text-sm font-semibold text-white">R5 Full Refinement</div>
+                  <div class="text-[11px] text-slate-400">Senjata + 4 material refinement</div>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                  <span class="text-sm font-bold text-sky-300">45k</span>
+                  <button onclick="addToOrder('Mancing Mania - R5 Full Refinement', 45000)" class="rounded-lg bg-purple-600/30 border border-purple-500/40 px-2.5 py-1 text-xs font-semibold text-purple-200 hover:bg-purple-600 hover:text-white transition">+ Tambah</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-4 rounded-xl bg-white/5 border border-white/10 p-3 text-xs text-slate-300">
+            🎣 Berlaku untuk semua senjata mancing di seluruh region.
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Interactive Order Calculator Box -->
+      <div id="kalkulator-order" class="mt-8 glass-card rounded-2xl p-5 sm:p-6 border-sky-500/35">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-white/10">
+          <div>
+            <h3 class="text-base sm:text-lg font-extrabold text-white">🛒 Ringkasan Pesanan Kamu</h3>
+            <p class="text-xs text-slate-400">Pilih layanan di atas, lalu kirim otomatis ke WhatsApp Paujoki Service.</p>
+          </div>
+          <button onclick="clearOrder()" class="self-start sm:self-auto text-xs font-semibold text-rose-400 hover:text-rose-300">
+            Reset Pilihan
+          </button>
+        </div>
+
+        <div id="order-list" class="py-4 space-y-2 text-sm text-slate-400">
+          Belum ada layanan yang dipilih. Klik tombol <span class="text-purple-300 font-semibold">+ Tambah</span> pada daftar harga di atas.
+        </div>
+
+        <div class="pt-4 border-t border-white/10 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4">
+          <div class="flex flex-col sm:flex-row gap-3 sm:items-center min-w-0">
+            <div>
+              <div class="text-xs text-slate-400">Estimasi Total</div>
+              <div id="order-total" class="text-xl sm:text-2xl font-extrabold text-emerald-400">Rp 0</div>
+            </div>
+            <input
+              id="order-note"
+              type="text"
+              placeholder="Server / catatan (opsional, misal: Asia)"
+              class="w-full sm:w-64 rounded-xl bg-black/50 border border-white/15 px-3 py-2 text-xs text-white placeholder-slate-500 focus:border-purple-500 focus:outline-none"
+            />
+          </div>
+
+          <button
+            onclick="checkoutWhatsApp()"
+            class="glow-btn inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-bold text-white"
+          >
+            <span>💬 Kirim Order ke WhatsApp</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Cara Order Section -->
+  <section id="cara-order" class="border-t border-white/10 bg-[#0c0f19] py-12 sm:py-16">
+    <div class="section-container">
+      <div class="mb-8">
+        <span class="text-xs font-bold uppercase tracking-wider text-sky-400">Alur Pemesanan</span>
+        <h2 class="mt-1 text-2xl sm:text-3xl font-extrabold text-white">Cara Order</h2>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="glass-card rounded-2xl p-5">
+          <div class="mb-3 flex h-9 w-9 items-center justify-center rounded-xl bg-purple-600/25 border border-purple-500/40 text-sm font-extrabold text-purple-300">
+            1
+          </div>
+          <p class="text-sm font-medium text-slate-200 leading-relaxed">
+            Pilih layanan yang kamu mau di price list.
+          </p>
+        </div>
+
+        <div class="glass-card rounded-2xl p-5">
+          <div class="mb-3 flex h-9 w-9 items-center justify-center rounded-xl bg-purple-600/25 border border-purple-500/40 text-sm font-extrabold text-purple-300">
+            2
+          </div>
+          <p class="text-sm font-medium text-slate-200 leading-relaxed">
+            Kirim detail akun &amp; layanan lewat WhatsApp.
+          </p>
+        </div>
+
+        <div class="glass-card rounded-2xl p-5">
+          <div class="mb-3 flex h-9 w-9 items-center justify-center rounded-xl bg-purple-600/25 border border-purple-500/40 text-sm font-extrabold text-purple-300">
+            3
+          </div>
+          <p class="text-sm font-medium text-slate-200 leading-relaxed">
+            Deal harga &amp; jadwal, pengerjaan dimulai.
+          </p>
+        </div>
+
+        <div class="glass-card rounded-2xl p-5">
+          <div class="mb-3 flex h-9 w-9 items-center justify-center rounded-xl bg-sky-500/20 border border-sky-400/40 text-sm font-extrabold text-sky-300">
+            4
+          </div>
+          <p class="text-sm font-medium text-slate-200 leading-relaxed">
+            Pantau progres di live TikTok, tunggu laporan selesai.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="border-t border-white/10 py-8 pb-24 sm:pb-10">
+    <div class="section-container flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+      <div>
+        <div class="text-base font-extrabold text-white">Paujoki Service</div>
+        <p class="mt-1 text-xs sm:text-sm text-slate-400">
+          Joki dikerjakan manual · Progres sambil live TikTok
+        </p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-3 text-xs sm:text-sm font-semibold">
+        <a
+          href="https://wa.me/6287865224611?text=Halo%20Mimin%20Paujoki%20Service%2C%20saya%20mau%20tanya%20%2F%20order%20joki."
+          target="_blank"
+          rel="noopener"
+          class="rounded-xl border border-emerald-500/35 bg-emerald-500/10 px-3.5 py-2 text-emerald-300 hover:bg-emerald-500/20 transition"
+        >
+          WhatsApp 0878-6522-4611
+        </a>
+        <a
+          href="https://www.tiktok.com/@paujoki"
+          target="_blank"
+          rel="noopener"
+          class="rounded-xl border border-purple-500/35 bg-purple-500/10 px-3.5 py-2 text-purple-300 hover:bg-purple-500/20 transition"
+        >
+          TikTok @paujoki
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Chat WA Button -->
+  <a
+    href="https://wa.me/6287865224611?text=Halo%20Mimin%20Paujoki%20Service%2C%20saya%20mau%20order%20joki."
+    target="_blank"
+    rel="noopener"
+    class="glow-btn fixed bottom-5 right-4 z-50 inline-flex items-center gap-2 rounded-full px-4 py-3 text-xs sm:text-sm font-extrabold text-white"
+  >
+    <span>💬 Chat WA</span>
+  </a>
+
+  <script>
+    const WA_NUMBER = '6287865224611';
+    let cart = [];
+
+    function formatRupiah(num) {
+      return 'Rp ' + num.toLocaleString('id-ID');
+    }
+
+    function filterCategory(category, btn) {
+      document.querySelectorAll('.filter-tab').forEach(el => {
+        el.classList.remove('tab-active');
+        el.classList.add('bg-white/5', 'text-slate-300');
+      });
+      btn.classList.add('tab-active');
+      btn.classList.remove('bg-white/5', 'text-slate-300');
+
+      document.querySelectorAll('.price-card').forEach(card => {
+        if (category === 'all' || card.dataset.category === category) {
+          card.style.display = 'flex';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+
+    function addToOrder(name, price) {
+      const existing = cart.find(item => item.name === name);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ name, price, qty: 1 });
+      }
+      renderOrder();
+    }
+
+    function updateQty(index, delta) {
+      cart[index].qty += delta;
+      if (cart[index].qty <= 0) {
+        cart.splice(index, 1);
+      }
+      renderOrder();
+    }
+
+    function clearOrder() {
+      cart = [];
+      renderOrder();
+    }
+
+    function renderOrder() {
+      const listEl = document.getElementById('order-list');
+      const totalEl = document.getElementById('order-total');
+
+      if (cart.length === 0) {
+        listEl.innerHTML = 'Belum ada layanan yang dipilih. Klik tombol <span class="text-purple-300 font-semibold">+ Tambah</span> pada daftar harga di atas.';
+        totalEl.textContent = 'Rp 0';
+        return;
+      }
+
+      let total = 0;
+      listEl.innerHTML = cart.map((item, idx) => {
+        const subtotal = item.price * item.qty;
+        total += subtotal;
+        return `
+          <div class="flex items-center justify-between gap-2 rounded-xl bg-black/40 border border-white/10 px-3 py-2 min-w-0">
+            <div class="min-w-0">
+              <div class="text-xs sm:text-sm font-semibold text-white truncate">${item.name}</div>
+              <div class="text-xs text-slate-400">${formatRupiah(item.price)} x ${item.qty}</div>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button onclick="updateQty(${idx}, -1)" class="h-7 w-7 rounded-lg bg-white/10 text-white font-bold hover:bg-white/20">-</button>
+              <span class="w-5 text-center text-xs font-bold text-white">${item.qty}</span>
+              <button onclick="updateQty(${idx}, 1)" class="h-7 w-7 rounded-lg bg-purple-600/40 text-white font-bold hover:bg-purple-600">+</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      totalEl.textContent = formatRupiah(total);
+    }
+
+    function checkoutWhatsApp() {
+      const note = document.getElementById('order-note').value.trim();
+      let message = 'Halo Mimin Paujoki Service, saya mau order joki Genshin Impact:%0A%0A';
+
+      if (cart.length === 0) {
+        message = 'Halo Mimin Paujoki Service, saya mau tanya-tanya / order jasa joki Genshin Impact.';
+      } else {
+        let total = 0;
+        cart.forEach((item, idx) => {
+          const subtotal = item.price * item.qty;
+          total += subtotal;
+          message += `${idx + 1}. ${item.name} (${item.qty}x) - ${formatRupiah(subtotal)}%0A`;
+        });
+        message += `%0A*Estimasi Total:* ${formatRupiah(total)}`;
+        if (note) {
+          message += `%0A*Server / Catatan:* ${encodeURIComponent(note)}`;
+        }
+        message += '%0A%0AMohon info jadwal pengerjaannya ya min!';
+      }
+
+      window.open(`https://wa.me/${WA_NUMBER}?text=${message}`, '_blank', 'noopener');
+    }
+  </script>
 </body>
 </html>
